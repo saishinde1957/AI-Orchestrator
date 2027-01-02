@@ -1,6 +1,7 @@
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+
 from backend.routers.analytics import router as analytics_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -24,11 +25,13 @@ app = FastAPI(
 )
 
 
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://ai-orchestrator-eosin.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
